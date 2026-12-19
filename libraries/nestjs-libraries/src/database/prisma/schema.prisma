@@ -684,7 +684,7 @@ model AutomationRun {
   // also when its channel is deleted and added again
   platform       String
   accountId      String
-  // the Postiz post, empty for a post published outside Postiz
+  // the PostEleos post, empty for a post published outside PostEleos
   postId         String?
   // the platform's id of the commented post
   releaseId      String

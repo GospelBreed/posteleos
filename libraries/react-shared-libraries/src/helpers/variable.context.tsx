@@ -18,6 +18,9 @@ interface VariableContextInterface {
   backendUrl: string;
   environment: string;
   discordUrl: string;
+  sourceCodeUrl?: string;
+  termsUrl?: string;
+  privacyUrl?: string;
   uploadDirectory: string;
   facebookPixel: string;
   xPixel: string;
@@ -58,6 +61,9 @@ const VariableContext = createContext({
   plontoKey: '',
   backendUrl: '',
   discordUrl: '',
+  sourceCodeUrl: '',
+  termsUrl: '',
+  privacyUrl: '',
   uploadDirectory: '',
   isSecured: false,
   telegramBotName: '',

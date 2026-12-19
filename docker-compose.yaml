@@ -1,7 +1,10 @@
 services:
-  postiz:
-    image: ghcr.io/gitroomhq/postiz-app:latest
-    container_name: postiz
+  posteleos:
+    image: posteleos:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: posteleos
     restart: always
     environment:
       # === Required Settings
@@ -9,8 +12,8 @@ services:
       FRONTEND_URL: 'http://localhost:4007'
       NEXT_PUBLIC_BACKEND_URL: 'http://localhost:4007/api'
       JWT_SECRET: 'random string that is unique to every install - just type random characters here!'
-      DATABASE_URL: 'postgresql://postiz-user:postiz-password@postiz-postgres:5432/postiz-db-local'
-      REDIS_URL: 'redis://postiz-redis:6379'
+      DATABASE_URL: 'postgresql://posteleos-user:posteleos-password@posteleos-postgres:5432/posteleos-db-local'
+      REDIS_URL: 'redis://posteleos-redis:6379'
       BACKEND_INTERNAL_URL: 'http://localhost:3000'
       TEMPORAL_ADDRESS: 'temporal:7233'
       IS_GENERAL: 'true'
@@ -97,6 +100,11 @@ services:
       # Only this OAuth client can receive verified user email claims via OIDC.
       OPENAI_OAUTH_CLIENT_ID: ''
       NEXT_PUBLIC_DISCORD_SUPPORT: ''
+      # PostEleos: public link to this fork's source code (required by AGPL-3.0 when you host it)
+      SOURCE_CODE_URL: ''
+      # PostEleos: sign-up shows "By registering you agree..." only when both are set
+      TERMS_URL: ''
+      PRIVACY_URL: ''
       NEXT_PUBLIC_POLOTNO: ''
       API_LIMIT: 30
 
@@ -123,39 +131,39 @@ services:
       # LINK_DRIP_SHORT_LINK_DOMAIN: "dripl.ink"
 
     volumes:
-      - postiz-config:/config/
-      - postiz-uploads:/uploads/
+      - posteleos-config:/config/
+      - posteleos-uploads:/uploads/
     ports:
       - '4007:5000'
     networks:
-      - postiz-network
+      - posteleos-network
       - temporal-network
     depends_on:
-      postiz-postgres:
+      posteleos-postgres:
         condition: service_healthy
-      postiz-redis:
+      posteleos-redis:
         condition: service_healthy
 
-  postiz-postgres:
+  posteleos-postgres:
     image: postgres:17-alpine
-    container_name: postiz-postgres
+    container_name: posteleos-postgres
     restart: always
     environment:
-      POSTGRES_PASSWORD: postiz-password
-      POSTGRES_USER: postiz-user
-      POSTGRES_DB: postiz-db-local
+      POSTGRES_PASSWORD: posteleos-password
+      POSTGRES_USER: posteleos-user
+      POSTGRES_DB: posteleos-db-local
     volumes:
       - postgres-volume:/var/lib/postgresql/data
     networks:
-      - postiz-network
+      - posteleos-network
     healthcheck:
-      test: pg_isready -U postiz-user -d postiz-db-local
+      test: pg_isready -U posteleos-user -d posteleos-db-local
       interval: 10s
       timeout: 3s
       retries: 3
-  postiz-redis:
+  posteleos-redis:
     image: redis:7.2
-    container_name: postiz-redis
+    container_name: posteleos-redis
     restart: always
     healthcheck:
       test: redis-cli ping
@@ -163,9 +171,9 @@ services:
       timeout: 3s
       retries: 3
     volumes:
-      - postiz-redis-data:/data
+      - posteleos-redis-data:/data
     networks:
-      - postiz-network
+      - posteleos-network
 
   # For Application Monitoring / Debugging
   spotlight:
@@ -175,7 +183,7 @@ services:
       - 127.0.0.1:8969:8969/tcp
     image: ghcr.io/getsentry/spotlight:latest
     networks:
-      - postiz-network
+      - posteleos-network
 
   # -----------------------
   # Temporal Stack
@@ -265,17 +273,17 @@ volumes:
   postgres-volume:
     external: false
 
-  postiz-redis-data:
+  posteleos-redis-data:
     external: false
 
-  postiz-config:
+  posteleos-config:
     external: false
 
-  postiz-uploads:
+  posteleos-uploads:
     external: false
 
 networks:
-  postiz-network:
+  posteleos-network:
     external: false
   temporal-network:
     driver: bridge

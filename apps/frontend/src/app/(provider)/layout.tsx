@@ -31,6 +31,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           plontoKey={process.env.NEXT_PUBLIC_POLOTNO!}
           billingEnabled={!!process.env.STRIPE_PUBLISHABLE_KEY}
           discordUrl={process.env.NEXT_PUBLIC_DISCORD_SUPPORT!}
+          sourceCodeUrl={process.env.SOURCE_CODE_URL || ''}
+          termsUrl={process.env.TERMS_URL || ''}
+          privacyUrl={process.env.PRIVACY_URL || ''}
           frontEndUrl={process.env.FRONTEND_URL!}
           isGeneral={!!process.env.IS_GENERAL}
           genericOauth={!!process.env.POSTIZ_GENERIC_OAUTH}

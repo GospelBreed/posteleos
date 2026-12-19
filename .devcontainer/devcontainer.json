@@ -1,6 +1,6 @@
 {
-	"name": "Postiz Dev Container",
-	"image": "localhost/postiz-devcontainer",
+	"name": "PostEleos Dev Container",
+	"image": "localhost/posteleos-devcontainer",
 	"features": {},
 	"customizations": {
 		"vscode": {

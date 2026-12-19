@@ -1,3 +1,13 @@
+# PostEleos fork notes
+
+This repo is PostEleos, a rebranded fork of Postiz (AGPL-3.0). The upstream notes below still apply.
+- User-facing name is PostEleos; keep internal names (@gitroom/*, POSTIZ_* env vars, x-postiz-* headers) unchanged.
+- After merging upstream, run `node rebrand/apply.mjs` (idempotent) to re-apply names, colours and icons.
+- New user-facing strings: write "PostEleos", never "Postiz" (except the AGPL attribution in source.code.link.tsx and NOTICE.md).
+- Keep LICENSE and NOTICE.md; SOURCE_CODE_URL must point at the public source when hosted.
+
+---
+
 This project is Postiz, a tool to schedule social media and chat posts to 28+ channels.
 You can add posts to the calendar, they will be added into a workflow and posted at the right time.
 You can find things like:
