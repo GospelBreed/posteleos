@@ -1,0 +1,26 @@
+# Production settings for PostEleos. Copy to /opt/posteleos/app/docker-compose.override.yaml
+# on the server (chmod 600) and fill in the values marked CHANGE. Never commit the real file.
+services:
+  posteleos:
+    environment:
+      MAIN_URL: 'https://eleos.techiebreed.org'
+      FRONTEND_URL: 'https://eleos.techiebreed.org'
+      NEXT_PUBLIC_BACKEND_URL: 'https://eleos.techiebreed.org/api'
+      JWT_SECRET: 'CHANGE: long random string'
+      DATABASE_URL: 'postgresql://posteleos-user:CHANGE_DB_PASSWORD@posteleos-postgres:5432/posteleos-db-local'
+      # Only the first account can register; everyone else is invited from Settings > Teams.
+      DISABLE_REGISTRATION: 'true'
+      SOURCE_CODE_URL: 'https://github.com/GospelBreed/posteleos'
+      TERMS_URL: ''
+      PRIVACY_URL: ''
+    # Only Caddy (on the same host) reaches the app.
+    ports: !override
+      - '127.0.0.1:4007:5000'
+  posteleos-postgres:
+    environment:
+      POSTGRES_PASSWORD: 'CHANGE_DB_PASSWORD'
+  # Not needed in production.
+  spotlight:
+    profiles: ['dev']
+  temporal-admin-tools:
+    profiles: ['dev']

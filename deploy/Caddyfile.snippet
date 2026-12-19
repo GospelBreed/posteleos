@@ -1,0 +1,7 @@
+eleos.techiebreed.org {
+	encode gzip
+	request_body {
+		max_size 1GB
+	}
+	reverse_proxy 127.0.0.1:4007
+}
