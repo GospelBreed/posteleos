@@ -76,15 +76,21 @@ export class LinkedinProvider extends SocialAbstract implements SocialProvider {
   oneTimeToken = true;
 
   isBetweenSteps = false;
-  scopes = [
-    'openid',
-    'profile',
-    'w_member_social',
-    'r_basicprofile',
-    'rw_organization_admin',
-    'w_organization_social',
-    'r_organization_social',
-  ];
+  // PostEleos: LINKEDIN_MEMBER_ONLY=true asks only for the scopes that the
+  // self-serve "Share on LinkedIn" + "Sign In with LinkedIn" products grant,
+  // so personal profiles connect without the Community Management API.
+  scopes =
+    process.env.LINKEDIN_MEMBER_ONLY === 'true'
+      ? ['openid', 'profile', 'w_member_social']
+      : [
+          'openid',
+          'profile',
+          'w_member_social',
+          'r_basicprofile',
+          'rw_organization_admin',
+          'w_organization_social',
+          'r_organization_social',
+        ];
   override maxConcurrentJob = 8; // LinkedIn limits are daily budgets
   refreshWait = true;
   refreshRepeat = true;
